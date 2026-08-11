@@ -1,0 +1,52 @@
+{
+  "name": "mc-launcher",
+  "version": "1.0.0",
+  "description": "Simple and customizable Minecraft launcher UI",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.rustpvp.launcher",
+    "productName": "RustPvP Launcher",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "mc.js",
+      "index.html",
+      "console.html",
+      "console.js",
+      "style.css",
+      "icon.ico",
+      "node_modules/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "electronVersion": "31.0.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "allowScripts": {
+    "electron": true
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.0",
+    "minecraft-launcher-lib": "^2.8.0"
+  }
+}

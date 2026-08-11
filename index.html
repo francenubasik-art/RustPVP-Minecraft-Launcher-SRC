@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:" />
+  <title>Launcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <div class="titlebar">
+      <div class="titlebar-left">
+        <div class="logo" id="logo">R</div>
+        <span class="app-name">RustPvP <span>Launcher</span></span>
+      </div>
+      <div class="titlebar-controls">
+        <button class="win-btn" id="btn-console" title="Открыть консоль">&#128421;</button>
+        <button id="btn-min" class="win-btn" title="Свернуть">&#8211;</button>
+        <button id="btn-max" class="win-btn" title="Развернуть">&#9744;</button>
+        <button id="btn-close" class="win-btn close" title="Закрыть">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="body">
+      <aside class="sidebar">
+        <nav class="nav">
+          <button class="nav-btn active" data-tab="play">Играть</button>
+          <button class="nav-btn" data-tab="news">Новости</button>
+          <button class="nav-btn" data-tab="versions">Версии</button>
+          <button class="nav-btn" data-tab="packs">Сборки</button>
+          <button class="nav-btn" data-tab="mods">Моды</button>
+          <button class="nav-btn" data-tab="account">Аккаунт</button>
+          <button class="nav-btn" data-tab="settings">Настройки</button>
+        </nav>
+        <div class="sidebar-user">
+          <div class="avatar" id="avatar">S</div>
+          <div class="user-info">
+            <span class="user-name" id="user-name">Steve</span>
+            <span class="user-status">Не вошёл</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+
+        <section class="tab-page active" id="tab-play">
+          <div class="play-panel" id="play-panel">
+            <div class="forum-header">
+              <div class="forum-title">Майнкрафт</div>
+              <div class="forum-sub">Версия: <b id="play-version">1.21</b></div>
+            </div>
+
+            <div class="launcher-block">
+              <div>
+                <h3>Запуск Minecraft <span id="play-version-name">1.21</span></h3>
+                <div class="meta">Игрок: <b id="play-user-info">Steve</b> &middot; ОЗУ: <b id="play-ram-info">2 GB</b> &middot; <span id="play-res-info">1280 x 720</span></div>
+              </div>
+              <div class="action">
+                <button class="btn-forum big" id="btn-play">Играть в Minecraft</button>
+                <button class="btn-forum big" id="btn-open-game" title="Открыть папку игры">Папка игры</button>
+                <button class="btn-forum big" id="btn-show-console" title="Открыть окно консоли">Консоль</button>
+              </div>
+            </div>
+
+            <div class="launcher-block loader-block">
+              <label for="loader-select">Загрузчик:</label>
+              <select id="loader-select" class="field">
+                <option value="vanilla">Ванила</option>
+                <option value="fabric">Fabric</option>
+                <option value="quilt">Quilt</option>
+                <option value="forge">Forge</option>
+                <option value="neoforge">NeoForge</option>
+              </select>
+              <div class="meta" id="loader-info">Fabric и Forge ставятся автоматически при запуске</div>
+            </div>
+
+            <div class="launcher-block">
+              <div>
+                <h3>Статус</h3>
+                <div class="meta" id="play-status">Готов к запуску</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="tab-news">
+          <div class="forum-header">
+            <div class="forum-title">Новости</div>
+            <div class="forum-sub">Свежие новости Minecraft и популярные моды</div>
+          </div>
+
+          <div class="news-layout">
+            <div class="card">
+              <div class="section-title">Лента новостей</div>
+              <div class="news-tools">
+                <span id="news-updated" class="news-updated"></span>
+                <button class="btn-forum small" id="news-refresh">Обновить сейчас</button>
+              </div>
+              <div id="news-list" class="news-feed"><div class="empty-row">Загрузка новостей...</div></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Популярные моды</div>
+              <div class="news-tools">
+                <span id="news-mods-updated" class="news-updated"></span>
+                <button class="btn-forum small" id="news-mods-refresh">Обновить сейчас</button>
+              </div>
+              <div id="news-mods-list" class="news-mods"><div class="empty-row">Загрузка модов...</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="tab-versions">
+          <div class="forum-header">
+            <div class="forum-title">Версии</div>
+            <div class="forum-sub">Выбери версию игры</div>
+          </div>
+          <input type="search" id="version-search" class="search" placeholder="Поиск версии..." />
+          <div class="forum-table" id="version-list"></div>
+        </section>
+
+        <section class="tab-page" id="tab-packs">
+          <div class="forum-header">
+            <div class="forum-title">Сборки</div>
+            <div class="forum-sub">Создавай собственные сборки модов</div>
+          </div>
+
+          <div class="card pack-create-card">
+            <div class="section-title">Новая сборка</div>
+            <div class="pack-form">
+              <label>Название сборки</label>
+              <input type="text" id="pack-name" class="field" placeholder="Моя крутая сборка" />
+              <label>Версия</label>
+              <select id="pack-version" class="field"></select>
+              <label>Загрузчик</label>
+              <select id="pack-loader" class="field">
+                <option value="vanilla">Ванила</option>
+                <option value="fabric">Fabric</option>
+                <option value="quilt">Quilt</option>
+                <option value="forge">Forge</option>
+                <option value="neoforge">NeoForge</option>
+              </select>
+              <label>ОЗУ (GB)</label>
+              <select id="pack-ram" class="field">
+                <option>2</option>
+                <option selected>4</option>
+                <option>6</option>
+                <option>8</option>
+              </select>
+              <div class="pack-actions">
+                <button class="btn-forum" id="btn-pack-create">Создать сборку</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="forum-table" id="pack-list"></div>
+        </section>
+
+        <section class="tab-page" id="tab-mods">
+          <div class="forum-header">
+            <div class="forum-title">Каталог модов</div>
+            <div class="forum-sub">Modrinth &middot; CurseForge — поиск и установка в сборки</div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">Поиск</div>
+            <div class="mod-filter-row">
+              <label>Источник</label>
+              <select id="mod-provider" class="field">
+                <option value="modrinth">Modrinth</option>
+                <option value="curseforge">CurseForge</option>
+              </select>
+              <input type="search" id="mod-query" class="search" placeholder="Название мода..." />
+              <button class="btn-forum" id="mod-search-btn">Найти</button>
+            </div>
+            <div class="mod-filter-row">
+              <label>Загрузчик</label>
+              <select id="mod-loader" class="field">
+                <option value="fabric">Fabric</option>
+                <option value="quilt">Quilt</option>
+                <option value="forge">Forge</option>
+                <option value="neoforge">NeoForge</option>
+                <option value="vanilla">Ванила</option>
+              </select>
+              <label>Версия</label>
+              <select id="mod-version" class="field"></select>
+              <label>Установить в</label>
+              <select id="mod-pack" class="field"></select>
+              <button class="btn-forum" id="mod-open-folder">Папка модов</button>
+            </div>
+            <div class="mod-status" id="mod-status">Введите запрос и нажмите «Найти». Внизу — установленные моды выбранной сборки.</div>
+          </div>
+
+          <div class="forum-table mt" id="mod-list"></div>
+
+          <div class="card mt-16">
+            <div class="section-title">Установленные моды в выбранной сборке</div>
+            <div class="forum-table" id="mod-installed-list"></div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="tab-account">
+          <div class="forum-header">
+            <div class="forum-title">Аккаунты</div>
+            <div class="forum-sub">Offline и Ely.by — неофициальные аккаунты со скинами Ely.by</div>
+          </div>
+
+          <div class="account-grid">
+
+            <div class="card">
+              <div class="section-title">Активный аккаунт</div>
+              <div class="skin-preview">
+                <canvas id="account-skin-canvas" class="skin-canvas" width="128" height="256"></canvas>
+                <div>
+                  <div id="account-active-name" style="font-weight:700;">Steve</div>
+                  <div class="meta" id="account-active-type">Офлайн</div>
+                </div>
+              </div>
+              <div class="account-hint">Скины Ely.by подхватываются игрой автоматически через authlib-injector.</div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Офлайн аккаунт</div>
+              <label>Ник игрока</label>
+              <input type="text" id="account-offline-name" class="field" value="Steve" />
+              <button class="btn-forum" id="account-offline-add">Добавить офлайн аккаунт</button>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Вход через Ely.by</div>
+              <label>Логин / E-mail</label>
+              <input type="text" id="account-ely-login" class="field" placeholder="E-mail Ely.by" />
+              <label>Пароль</label>
+              <input type="password" id="account-ely-pass" class="field" placeholder="Пароль Ely.by" />
+              <button class="btn-forum" id="account-ely-login-btn">Войти через Ely.by</button>
+              <div class="account-hint">Неофициальный аккаунт: скины, плащи и ники Ely.by</div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Аккаунт с сайта</div>
+              <button class="btn-forum" id="account-site-btn">Импортировать аккаунт с сайта</button>
+              <div class="account-hint">Ищет launcher_account.json рядом с файлом лаунчера (создаётся при входе на странице Регистрация в папке сборки).</div>
+            </div>
+
+          </div>
+
+          <div class="card mt">
+            <div class="section-title">Список аккаунтов</div>
+            <div class="forum-table" id="account-list"></div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="tab-settings">
+          <div class="forum-header">
+            <div class="forum-title">Настройки</div>
+            <div class="forum-sub">Параметры лаунчера</div>
+          </div>
+
+          <div class="settings-grid">
+
+            <div class="card">
+              <div class="section-title">Аккаунт</div>
+              <label>Быстрый офлайн-ник</label>
+              <input type="text" id="set-username" class="field" value="Steve" />
+              <button class="btn-forum" id="btn-save-user">Добавить офлайн</button>
+              <button class="btn-forum" id="btn-goto-account">Все аккаунты</button>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Память</div>
+              <label>Выделить ОЗУ: <b id="ram-value">2 GB</b></label>
+              <input type="range" id="set-ram" min="1" max="12" step="1" value="2" />
+              <div class="ram-mini">1 GB <span>12 GB</span></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Разрешение</div>
+              <label>Окно игры</label>
+              <select id="set-res" class="field">
+                <option>854 x 480</option>
+                <option selected>1280 x 720</option>
+                <option>1600 x 900</option>
+                <option>1920 x 1080</option>
+                <option>Полный экран</option>
+              </select>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Java</div>
+              <label>Используемая Java</label>
+              <select id="set-java" class="field">
+                <option value="">Автоматически (по версии игры)</option>
+              </select>
+              <div class="meta" id="java-status">Проверка...</div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Оформление</div>
+              <label>Режим интерфейса</label>
+              <select id="set-ui" class="field">
+                <option value="classic">Классика</option>
+                <option value="dark">Тёмный</option>
+                <option value="light">Светлый</option>
+                <option value="neon">Неон</option>
+                <option value="midnight">Полночь</option>
+                <option value="ocean">Океан</option>
+                <option value="forest">Лес</option>
+                <option value="sunset">Закат</option>
+                <option value="matrix">Матрица</option>
+                <option value="minimal">Минимализм (светлый)</option>
+                <option value="minimal-dark">Минимализм (тёмный)</option>
+                <option value="retro">Ретро-форум</option>
+                <option value="retro-dark">Ретро-форум (тёмный)</option>
+                <option value="candy">Конфетка</option>
+                <option value="sakura">Сакура</option>
+                <option value="lavender">Лаванда</option>
+                <option value="warm">Тёплый</option>
+                <option value="nord">Норд</option>
+                <option value="slate">Графит</option>
+                <option value="coffee">Кофе</option>
+                <option value="solarized">Солярий</option>
+                <option value="dracula">Дракула</option>
+                <option value="one-dark">One Dark</option>
+                <option value="amoled">AMOLED</option>
+                <option value="charcoal">Древесный уголь</option>
+                <option value="plasma">Плазма</option>
+                <option value="cyber">Киберпанк</option>
+                <option value="synthwave">Синтвейв</option>
+                <option value="glass">Стекло (тёмное)</option>
+                <option value="blood">Кровь</option>
+                <option value="emerald">Изумруд</option>
+                <option value="gold">Золото</option>
+                <option value="steam">Пар (тёмный)</option>
+                <option value="ice">Лёд</option>
+                <option value="volcano">Вулкан</option>
+                <option value="desert">Пустыня</option>
+              </select>
+              <label class="mt">Палитра цветов</label>
+              <div class="palette" id="themes">
+                <button class="theme-btn" data-theme="#cc0000" style="background:#cc0000" title="Классический красный"></button>
+                <button class="theme-btn" data-theme="#e11d48" style="background:#e11d48" title="Розовый"></button>
+                <button class="theme-btn" data-theme="#f43f5e" style="background:#f43f5e" title="Алый"></button>
+                <button class="theme-btn" data-theme="#f97316" style="background:#f97316" title="Оранжевый"></button>
+                <button class="theme-btn" data-theme="#d97706" style="background:#d97706" title="Янтарный"></button>
+                <button class="theme-btn" data-theme="#eab308" style="background:#eab308" title="Золотой"></button>
+                <button class="theme-btn" data-theme="#f59e0b" style="background:#f59e0b" title="Жёлтый"></button>
+                <button class="theme-btn" data-theme="#a3e635" style="background:#a3e635" title="Лайм"></button>
+                <button class="theme-btn" data-theme="#22c55e" style="background:#22c55e" title="Зелёный"></button>
+                <button class="theme-btn" data-theme="#10b981" style="background:#10b981" title="Изумруд"></button>
+                <button class="theme-btn" data-theme="#14b8a6" style="background:#14b8a6" title="Бирюзовый"></button>
+                <button class="theme-btn" data-theme="#0ea5e9" style="background:#0ea5e9" title="Голубой"></button>
+                <button class="theme-btn" data-theme="#06b6d4" style="background:#06b6d4" title="Циан"></button>
+                <button class="theme-btn" data-theme="#3b82f6" style="background:#3b82f6" title="Синий"></button>
+                <button class="theme-btn" data-theme="#2563eb" style="background:#2563eb" title="Ярко-синий"></button>
+                <button class="theme-btn" data-theme="#0000aa" style="background:#0000aa" title="Тёмно-синий"></button>
+                <button class="theme-btn" data-theme="#6366f1" style="background:#6366f1" title="Индиго"></button>
+                <button class="theme-btn" data-theme="#8b5cf6" style="background:#8b5cf6" title="Фиолетовый"></button>
+                <button class="theme-btn" data-theme="#a855f7" style="background:#a855f7" title="Пурпурный"></button>
+                <button class="theme-btn" data-theme="#d946ef" style="background:#d946ef" title="Фуксия"></button>
+                <button class="theme-btn" data-theme="#ec4899" style="background:#ec4899" title="Розовый-фламинго"></button>
+                <button class="theme-btn" data-theme="#f472b6" style="background:#f472b6" title="Светло-розовый"></button>
+                <button class="theme-btn" data-theme="#2a5a3a" style="background:#2a5a3a" title="Тёмно-зелёный"></button>
+                <button class="theme-btn" data-theme="#7c3aed" style="background:#7c3aed" title="Тёмно-фиолетовый"></button>
+                <button class="theme-btn" data-theme="#ffffff" style="background:#ffffff" title="Белый"></button>
+                <button class="theme-btn" data-theme="#94a3b8" style="background:#94a3b8" title="Серо-синий"></button>
+                <button class="theme-btn" data-theme="#64748b" style="background:#64748b" title="Серый"></button>
+                <button class="theme-btn" data-theme="#374151" style="background:#374151" title="Тёмно-серый"></button>
+              </div>
+              <label class="mt">Свой цвет</label>
+              <input type="color" id="custom-color" class="color-picker" value="#cc0000" />
+              <label class="mt">Радужный акцент</label>
+              <label class="switch-label">
+                <input type="checkbox" id="rainbow-toggle" />
+                <span class="switch"></span>
+                <span class="switch-text">Включить радугу</span>
+              </label>
+              <label class="mt">Анимации интерфейса</label>
+              <label class="switch-label">
+                <input type="checkbox" id="anim-toggle" checked />
+                <span class="switch"></span>
+                <span class="switch-text">Анимации включены</span>
+              </label>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Запуск и консоль</div>
+              <label>Доп. JVM-аргументы</label>
+              <input type="text" id="jvm-args" class="field" placeholder="-Dfile.encoding=UTF-8" />
+              <label class="mt">Открывать консоль при запуске</label>
+              <label class="switch-label">
+                <input type="checkbox" id="auto-console" checked />
+                <span class="switch"></span>
+                <span class="switch-text">Автооткрытие консоли</span>
+              </label>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Каталог модов</div>
+              <label>CurseForge API-ключ (необязательно)</label>
+              <input type="password" id="cf-key" class="field" placeholder="Вставьте ключ с api.curseforge.com" />
+              <button class="btn-forum" id="cf-save">Сохранить ключ</button>
+              <div class="account-hint">Для каталога CurseForge нужен бесплатный ключ. Modrinth работает без ключа.</div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-label" id="progress-label">Загрузка Minecraft...</div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
